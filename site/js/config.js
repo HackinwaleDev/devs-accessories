@@ -15,9 +15,15 @@ const CONFIG = Object.freeze({
     }),
   }),
   colors: Object.freeze(["Silver", "Black"]),
-  colorImages: Object.freeze({
-    Silver: "assets/color-silver.jpg",
-    Black: "assets/color-black.jpg",
+  previewImages: Object.freeze({
+    front: Object.freeze({
+      Silver: "assets/front-silver.jpg",
+      Black: "assets/front-black.jpg",
+    }),
+    back: Object.freeze({
+      Silver: "assets/back-silver.jpg",
+      Black: "assets/back-black.jpg",
+    }),
   }),
   source: "[via website]",
 });

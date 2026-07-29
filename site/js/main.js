@@ -39,17 +39,24 @@
     });
   }
 
-  function refreshColorPreview() {
-    const preview = document.getElementById("color-preview");
-    if (!preview) return;
-    const src = CONFIG.colorImages[state.color];
-    if (!src) return;
+  function refreshPreview() {
+    const collage = document.getElementById("color-preview");
+    const frontImg = document.getElementById("preview-front");
+    const frontCap = document.getElementById("preview-front-cap");
+    const backFig = document.getElementById("preview-back-fig");
+    const backImg = document.getElementById("preview-back");
+    if (!collage || !frontImg || !frontCap || !backFig || !backImg) return;
     const color = state.color;
-    preview.classList.add("swapping");
+    const isComplete = state.pkg === "complete";
+    collage.classList.add("swapping");
     setTimeout(function () {
-      preview.src = src;
-      preview.alt = color + " clip-on laptop stand pair";
-      preview.classList.remove("swapping");
+      frontImg.src = CONFIG.previewImages.front[color];
+      frontImg.alt = color + (isComplete ? " front pair" : " clip-on stand pair");
+      frontCap.textContent = isComplete ? "Front pair" : "";
+      backFig.hidden = !isComplete;
+      backImg.src = CONFIG.previewImages.back[color];
+      backImg.alt = color + " back pair";
+      collage.classList.remove("swapping");
     }, 180);
   }
 
@@ -62,7 +69,7 @@
         btn.classList.add("selected");
         state[stateKey] = btn.getAttribute(attr);
         refreshLinks();
-        if (stateKey === "color") refreshColorPreview();
+        refreshPreview();
       });
     });
   }
@@ -75,12 +82,15 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    Object.values(CONFIG.colorImages).forEach(function (src) {
-      new Image().src = src; // pre-warm both variants so swaps are instant
+    Object.values(CONFIG.previewImages).forEach(function (byColor) {
+      Object.values(byColor).forEach(function (src) {
+        new Image().src = src; // pre-warm all variants so swaps are instant
+      });
     });
     renderPrices();
     bindSelectors("data-color", "color");
     bindSelectors("data-pkg", "pkg");
     refreshLinks();
+    refreshPreview();
   });
 })();
