@@ -39,6 +39,20 @@
     });
   }
 
+  function refreshColorPreview() {
+    const preview = document.getElementById("color-preview");
+    if (!preview) return;
+    const src = CONFIG.colorImages[state.color];
+    if (!src) return;
+    const color = state.color;
+    preview.classList.add("swapping");
+    setTimeout(function () {
+      preview.src = src;
+      preview.alt = color + " clip-on laptop stand pair";
+      preview.classList.remove("swapping");
+    }, 180);
+  }
+
   function bindSelectors(attr, stateKey) {
     document.querySelectorAll("[" + attr + "]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -48,6 +62,7 @@
         btn.classList.add("selected");
         state[stateKey] = btn.getAttribute(attr);
         refreshLinks();
+        if (stateKey === "color") refreshColorPreview();
       });
     });
   }
@@ -60,6 +75,9 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    Object.values(CONFIG.colorImages).forEach(function (src) {
+      new Image().src = src; // pre-warm both variants so swaps are instant
+    });
     renderPrices();
     bindSelectors("data-color", "color");
     bindSelectors("data-pkg", "pkg");
